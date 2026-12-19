@@ -38,16 +38,37 @@ function App() {
 
   return (
     <div className="app">
-      <div className="snow snow1">❄</div>
-      <div className="snow snow2">✦</div>
-      <div className="snow snow3">❄</div>
-      <div className="snow snow4">✧</div>
+      {/* Animated Christmas decorations */}
+      <div className="snow-layer" aria-hidden="true">
+        {Array.from({ length: 24 }, (_, i) => (
+          <span
+            className="snowflake"
+            key={i}
+            style={{
+              left: `${(i * 37) % 100}%`,
+              animationDelay: `${(i % 8) * -1.4}s`,
+              animationDuration: `${7 + (i % 6)}s`,
+              fontSize: `${10 + (i % 4) * 5}px`
+            }}
+          >
+            {i % 3 === 0 ? "✦" : "❄"}
+          </span>
+        ))}
+      </div>
+
+      <div className="running-santa" aria-hidden="true">
+        <span className="santa-trail">✨ 🎁 ✨</span>
+        <span className="santa-runner">🎅</span>
+      </div>
+
+      <div className="floating-star star-a">✦</div>
+      <div className="floating-star star-b">✧</div>
+      <div className="floating-star star-c">⭐</div>
 
       <nav className="navbar">
         <div className="logo" onClick={() => setPage("home")}>
           🎅 Secret<span>Santa</span>
         </div>
-
         <div className="nav-links">
           <button onClick={() => setPage("home")}>Home</button>
           <button onClick={() => setPage("dashboard")}>Dashboard</button>
@@ -91,11 +112,15 @@ function App() {
 
             <div className="hero-art">
               <div className="art-glow"></div>
+              <div className="orbit orbit-one"></div>
+              <div className="orbit orbit-two"></div>
               <div className="santa-circle">🎅</div>
               <div className="gift gift1">🎁</div>
               <div className="gift gift2">🎁</div>
+              <div className="gift gift3">🎀</div>
               <div className="art-star star1">⭐</div>
               <div className="art-star star2">✨</div>
+              <div className="art-star star3">✦</div>
               <div className="art-note">Ho Ho Ho! ❤️</div>
             </div>
           </section>
@@ -152,17 +177,13 @@ function App() {
             <span className="eyebrow">LET'S MAKE SOME MAGIC</span>
             <h2>Create your exchange</h2>
             <p>Set up your own Secret Santa celebration!</p>
-
             <form onSubmit={createGroup}>
               <label>Group name</label>
               <input name="name" placeholder="e.g. College Christmas Party" required />
-
               <label>Gift budget (₹)</label>
               <input name="budget" type="number" min="1" placeholder="500" required />
-
               <label>Exchange date</label>
               <input name="date" type="date" required />
-
               <button className="primary-btn full-btn">Create my group 🎁</button>
             </form>
             <button className="back-btn" onClick={() => setPage("home")}>← Back to home</button>
@@ -221,7 +242,6 @@ function App() {
                 <div className="stat-card"><span>🎁</span><p>Gift Budget</p><h3>₹{group.budget}</h3></div>
                 <div className="stat-card"><span>📅</span><p>Exchange Date</p><h3>{group.date}</h3></div>
               </div>
-
               <div className="dashboard-grid">
                 <div className="group-panel">
                   <h3>🎄 {group.name}</h3>
@@ -249,7 +269,6 @@ function App() {
             <h2>My Wishlist 💝</h2>
             <p>Add the gifts you'd love to receive this Christmas!</p>
           </div>
-
           <form className="wishlist-form" onSubmit={addWishlist}>
             <label>Gift name</label>
             <input value={item} onChange={e => setItem(e.target.value)} placeholder="e.g. Books, headphones, teddy bear..." required />
@@ -257,7 +276,6 @@ function App() {
             <input type="number" value={price} onChange={e => setPrice(e.target.value)} placeholder="Enter price" />
             <button className="primary-btn full-btn">+ Add to wishlist</button>
           </form>
-
           <div className="wishlist-items">
             {wishlist.length === 0 ? (
               <div className="empty-state">
